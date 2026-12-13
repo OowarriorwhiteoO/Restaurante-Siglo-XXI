@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante Siglo XXI — Plataforma Integral Multi-Rol</title>
+  <!-- estilos -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- barra de arriba: cambio de rol y botones de idioma/ayuda -->
+  <header class="topbar">
+    <div class="brand">
+      <h1>🍽️ Restaurante Siglo XXI</h1>
+      <small>Tradición Casera • Gestión Inteligente</small>
+    </div>
+
+    <nav class="role-tabs" aria-label="Selector de módulos por rol">
+      <button class="tab-btn active" onclick="switchView('cliente', this)">📱 App Mesa (Cliente)</button>
+      <button class="tab-btn" onclick="switchView('operacion', this)">👨‍🍳 Cocina KDS / Bodega / Finanzas</button>
+      <button class="tab-btn" onclick="switchView('admin', this)">🛡️ Admin: Usuarios, Seguridad y Soporte</button>
+    </nav>
+
+    <div class="accessibility-tools">
+      <button class="tool-btn" onclick="toggleLang()" id="btnLang" title="Cambiar idioma">🌐 ES / EN</button>
+      <button class="tool-btn" onclick="openHelp()" title="Ayuda contextual">❓ Ayuda</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 4.1: App de mesa para el cliente (carta y pedidos)            -->
+    <!-- =================================================================== -->
+    <section id="view-cliente" class="view active">
+      <div class="view-header">
+        <div>
+          <h2 id="txtMenuTitle">Carta Digital — Mesa N.° 04</h2>
+          <p class="muted">Diseño universal: selecciona tus platos caseros y confirma tu pedido directamente a cocina.
+          </p>
+        </div>
+        <button class="btn btn-amber" onclick="callWaiter()">🔔 Solicitar Garzón</button>
+      </div>
+
+      <div class="client-layout">
+        <!-- platos de la carta (se llenan desde app.js) -->
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <!-- carrito -->
+        <aside class="cart-box">
+          <h3>🧾 Tu Pedido (Mesa 04)</h3>
+          <div id="cartItems" class="cart-list">
+            <p class="muted">Aún no has agregado platos.</p>
+          </div>
+          <div class="cart-total">
+            <span>Total a pagar:</span>
+            <strong id="cartTotal">$0</strong>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="sendOrder()">Enviar Pedido a Cocina</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 4.2: Cocina KDS + Bodega + Finanzas                           -->
+    <!-- =================================================================== -->
+    <section id="view-operacion" class="view">
+      <h2>Operación Diaria — Cocina (KDS Algorítmico), Bodega y Finanzas</h2>
+
+      <!-- cocina, los pedidos se ordenan por prioridad -->
+      <div class="card">
+        <div class="card-title-row">
+          <h3>🔥 Tablero de Cocina (KDS) — Ordenado por Algoritmo de Prioridad</h3>
+          <span class="badge badge-info">Algoritmo: Tiempo de cocción + Orden de llegada</span>
+        </div>
+        <div class="kds-grid" id="kdsBoard"></div>
+      </div>
+
+      <!-- bodega y finanzas, una al lado de la otra -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>📦 Módulo Bodega — Stock Crítico y Reposición</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Insumo</th>
+                <th>Stock Actual</th>
+                <th>Mínimo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Posta Negra (Vacuno)</td>
+                <td>4 kg</td>
+                <td>10 kg</td>
+                <td><span class="badge badge-danger">Pedir Proveedor</span></td>
+              </tr>
+              <tr>
+                <td>Choclo Pastelero</td>
+                <td>18 kg</td>
+                <td>15 kg</td>
+                <td><span class="badge badge-ok">Óptimo</span></td>
+              </tr>
+              <tr>
+                <td>Papas Chilotas</td>
+                <td>12 kg</td>
+                <td>20 kg</td>
+                <td><span class="badge badge-warn">Stock Bajo</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="btn btn-primary"
+            onclick="alert('Orden de compra calculada automáticamente según recetas y enviada al Administrador.')">
+            Calcular Pedido a Proveedores
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>💰 Módulo Finanzas — Control de Caja y Utilidad</h3>
+          <div class="kpi-row">
+            <div class="mini-kpi">
+              <small>Ingresos Hoy (Caja)</small>
+              <strong>$845.000</strong>
+            </div>
+            <div class="mini-kpi">
+              <small>Egresos / Proveedores</small>
+              <strong>$310.000</strong>
+            </div>
+            <div class="mini-kpi kpi-green">
+              <small>Utilidad Diaria Neta</small>
+              <strong>$535.000</strong>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:12px;">
+            Utilidad mensual acumulada (Diciembre 2026): <strong>$12.480.000</strong> — Conciliación bancaria al día.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 4.3: Administrador (usuarios, seguridad y soporte)             -->
+    <!-- =================================================================== -->
+    <section id="view-admin" class="view">
+      <h2>Administración — CRUD de Usuarios, Seguridad RBAC y Soporte</h2>
+
+      <!-- formulario y tabla de usuarios -->
+      <div class="card">
+        <h3>👤 Creación y Mantención de Usuarios con Perfiles</h3>
+        <div class="form-grid-3">
+          <div>
+            <label for="uNombre">Nombre Completo</label>
+            <input type="text" id="uNombre" placeholder="Ej: Pedro Morales" />
+          </div>
+          <div>
+            <label for="uCorreo">Correo Corporativo</label>
+            <input type="email" id="uCorreo" placeholder="pedro@sigloxxi.cl" />
+          </div>
+          <div>
+            <label for="uRol">Perfil / Rol Asociado</label>
+            <select id="uRol">
+              <option value="Administrador">Administrador</option>
+              <option value="Bodega">Bodega</option>
+              <option value="Finanzas">Finanzas</option>
+              <option value="Cocina">Cocina</option>
+              <option value="Cliente">Cliente (Mesa)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveUser()">Guardar Usuario</button>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Perfil / Rol</th>
+              <th>Estado</th>
+              <th>Acciones CRUD</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTable"></tbody>
+        </table>
+      </div>
+
+      <!-- seguridad y soporte -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>🔒 Elementos Clave de Seguridad Activos</h3>
+          <ul class="security-list">
+            <li><strong>Cifrado HTTPS/TLS 1.3:</strong> Comunicaciones encriptadas de extremo a extremo.</li>
+            <li><strong>Hash de Contraseñas (Argon2/bcrypt):</strong> Credenciales protegidas en base de datos.</li>
+            <li><strong>Control RBAC:</strong> Permisos estrictos por rol (principio de mínimo privilegio).</li>
+            <li><strong>Bloqueo por Intentos:</strong> Protección ante fuerza bruta (5 intentos fallidos).</li>
+            <li><strong>Auditoría y Backup:</strong> Respaldo diario automático y log inmutable de acciones.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🛠️ Centro de Ayuda y Soporte Técnico</h3>
+          <label for="soporteTipo">Tipo de Incidencia</label>
+          <select id="soporteTipo">
+            <option>Falla en Tablet de Mesa</option>
+            <option>Problema con Tablero de Cocina (KDS)</option>
+            <option>Error de Impresora / Caja</option>
+            <option>Consulta de Uso del Sistema</option>
+          </select>
+          <label for="soporteDesc">Descripción breve</label>
+          <input type="text" id="soporteDesc" placeholder="Describe el inconveniente..." />
+          <button class="btn btn-amber" onclick="sendTicket()">Generar Ticket de Soporte</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- script principal -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>
